@@ -20,11 +20,15 @@ def create_inspection(
     if device is None:
         raise HTTPException(status_code=404, detail=f"设备不存在：id={device_id}")
 
+    inspector = payload.inspector.strip()
+    if not inspector:
+        raise HTTPException(status_code=400, detail="参数校验失败：inspector 不能为空")
+
     item = Inspection(
         device_id=device_id,
         result=payload.result,
         remark=payload.remark.strip(),
-        inspector=payload.inspector.strip(),
+        inspector=inspector,
     )
     db.add(item)
     db.commit()
